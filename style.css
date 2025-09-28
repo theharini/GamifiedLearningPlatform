@@ -1,0 +1,284 @@
+* { box-sizing: border-box; margin:0; padding:0; }
+body { font-family: 'Roboto', sans-serif; line-height:1.5; }
+
+/* Navbar */
+nav {
+  width: 100%;
+  background-color: #2e7d32;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  flex-wrap: wrap;
+}
+nav h2 { font-size:1.5em; cursor:pointer; }
+nav ul { list-style: none; display: flex; gap: 15px; flex-wrap: wrap; }
+nav ul li { cursor: pointer; font-size: 0.95em; }
+nav ul li:hover { text-decoration: underline; }
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(rgba(0,128,0,0.5), rgba(0,100,0,0.5)),
+              url('https://images.unsplash.com/photo-1598514983383-05a1a67b6e54?auto=format&fit=crop&w=1400&q=80') no-repeat center center/cover;
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.hero h1 { font-size: 2.5em; text-shadow: 2px 2px 8px rgba(0,0,0,0.6); margin-bottom: 15px; animation: fadeInDown 1s forwards; animation-delay: 0.3s; opacity:0; transform: translateY(-20px);}
+.hero p { font-size:1em; max-width:500px; text-shadow:1px 1px 6px rgba(0,0,0,0.6); margin-bottom: 20px; animation: fadeInUp 1s forwards; animation-delay: 0.6s; opacity:0; transform: translateY(20px);}
+.hero button { background-color: #4caf50; color:white; border:none; padding:12px 25px; border-radius:50px; cursor:pointer; font-size:1em; transition: all 0.3s ease; animation: fadeInScale 1s forwards; animation-delay:1s; opacity:0; transform: scale(0.8);}
+.hero button:hover { background-color: #388e3c; transform: scale(1.05); }
+
+/* Floating Icons */
+.floating-icons {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+.floating-icons .emoji {
+  position: absolute;
+  font-size: 2em;
+  animation: floatUp 6s infinite;
+}
+.floating-icons .emoji:nth-child(1) { left: 10%; animation-delay: 0s; }
+.floating-icons .emoji:nth-child(2) { left: 50%; animation-delay: 2s; }
+.floating-icons .emoji:nth-child(3) { left: 80%; animation-delay: 4s; }
+@keyframes floatUp {
+  0% { transform: translateY(100vh); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-10vh); opacity:0; }
+}
+@keyframes fadeInDown { to {opacity:1; transform: translateY(0);} }
+@keyframes fadeInUp { to {opacity:1; transform: translateY(0);} }
+@keyframes fadeInScale { to {opacity:1; transform: scale(1);} }
+
+/* Sections */
+section { padding: 40px 20px; text-align: center; }
+h2 { color:#2e7d32; margin-bottom: 25px; font-size:1.5em; }
+
+/* Cards */
+.game-cards, .tip-cards { display: flex; flex-direction: column; gap: 15px; align-items: center; }
+.game-card, .tip-card { background:white; border-radius:15px; padding:20px; width:90%; max-width:300px; box-shadow:0 5px 15px rgba(0,0,0,0.2); transition: transform 0.3s ease; cursor:pointer; }
+.game-card:hover, .tip-card:hover { transform: scale(1.03); }
+
+/* Contact Form */
+.contact-section { background-color:#e8f5e9; padding:50px 20px; }
+#contactForm { max-width:500px; margin:20px auto; display:flex; flex-direction:column; gap:15px; }
+#contactForm input, #contactForm textarea { padding:12px; border-radius:8px; border:1px solid #ccc; font-size:1em; width:100%; }
+#contactForm button { padding:12px 20px; background-color:#4caf50; color:white; border:none; border-radius:50px; cursor:pointer; font-size:1em; transition:all 0.3s ease; }
+#contactForm button:hover { background-color:#388e3c; }
+#formMsg { text-align:center; color:#2e7d32; font-weight:bold; }
+
+/* Tips Section */
+.tips-section { background-color:#c8e6c9; padding:40px 20px; }
+
+/* Footer */
+footer { background-color:#2e7d32; color:white; padding:20px; text-align:center; font-size:0.9em; }
+
+/* Responsive */
+@media(max-width:768px){
+  .hero h1 { font-size:2em; }
+  .hero p { font-size:0.95em; max-width:90%; }
+  nav ul { justify-content: center; margin-top:10px; }
+  .game-cards, .tip-cards { flex-direction: column; }
+}
+body {
+  font-family: Arial, sans-serif;
+  margin: 0; padding: 0;
+  text-align: center;
+  background-color: #f0f9f0;
+}
+
+h1 {
+  margin-top: 20px;
+  color: #2c7a2c;
+}
+
+h2 {
+  margin: 20px 0;
+}
+
+.game-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+
+.game-card {
+  background: #e0f7e0;
+  padding: 20px;
+  width: 220px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.game-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  padding-top: 100px;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0,0,0,0.6);
+}
+
+.modal-content {
+  background: #fff;
+  margin: auto;
+  padding: 30px;
+  border-radius: 15px;
+  width: 80%;
+  max-width: 500px;
+  text-align: center;
+}
+
+.close {
+  float: right;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+button {
+  margin: 5px;
+  padding: 10px 20px;
+  border: none;
+  background-color: #2c7a2c;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover {
+  background-color: #1b4f1b;
+}
+/* Mini-Games Section */
+#mini-games {
+  padding: 60px 20px;
+  background: linear-gradient(120deg, #44da49, #81c784); /* fresh farming greens */
+  animation: fadeInLeft 2s ease;
+}
+#mini-games h2 { 
+  color: #1b5e20; /* dark green for titles */ 
+}
+.game-card {
+  background: #f1f8e9; /* light leaf green */
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  transition: transform 0.4s, box-shadow 0.4s;
+  animation: zoomIn 1.5s ease;
+}
+.game-card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+.game-card h3 {
+  color: #33691e; /* soil green accent */
+}
+.game-card a {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 20px;
+  background: #6d4c41; /* soil brown button */
+  color: #fff;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+.game-card a:hover { background: #4e342e; }
+
+/* Contact Section */
+.contact-section {
+  padding: 60px 20px;
+  text-align: center;
+  background: linear-gradient(120deg, #4caf50, #2e7d32); /* green eco tones */
+  animation: fadeInRight 2s ease;
+}
+.contact-section h2 {
+  color: #fffde7; /* soft sunlight yellow */
+}
+.contact-section p { 
+  color: #e8f5e9; /* light eco green */
+}
+.contact-section input, .contact-section textarea {
+  width: 80%;
+  max-width: 500px;
+  margin: 10px auto;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+.contact-section button {
+  padding: 12px 25px;
+  background: #1b5e20; /* strong farm green */
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: transform 0.3s, background 0.3s;
+}
+.contact-section button:hover {
+  transform: scale(1.1);
+  background: #145a19; /* deeper eco green */
+}
+
+/* Video Section */
+#video {
+  text-align: center;
+  padding: 60px 20px;
+  background: #9a07e4; /* soft light green background */
+}
+
+#video h2 {
+  font-size: 2rem;
+  color: #e81030; /* dark green */
+  margin-bottom: 30px;
+}
+
+/* Video wrapper for responsive centering and size */
+.video-wrapper {
+  position: relative;
+  width: 90%;          /* width of the video container */
+  max-width: 1200px;   /* max width for large screens */
+  margin: 0 auto;      /* center horizontally */
+  padding-top: 56.25%; /* 16:9 aspect ratio */
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  background: #000;    /* fallback background if iframe is slow to load */
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+

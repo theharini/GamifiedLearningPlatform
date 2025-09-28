@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriPlay - Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background: linear-gradient(90deg, #2e7d32, #66bb6a); /* fresh green */
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      animation: slideDown 1s ease;
+    }
+    nav h2 { margin: 0; }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+    nav a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+    nav a:hover { color: #fdd835; } /* sunlight yellow */
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+      background: linear-gradient(120deg, #e8f5e9, #c8e6c9); /* light farm green */
+      animation: fadeIn 2s ease;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      color: #1b5e20; /* dark green */
+      animation: bounceIn 1.5s ease;
+    }
+    .hero p { color: #2e7d32; font-size: 1.2rem; }
+    .hero button {
+      margin: 10px;
+      padding: 12px 25px;
+      font-size: 1rem;
+      background: #2e7d32;
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.3s, background 0.3s;
+    }
+    .hero button:hover {
+      transform: scale(1.1);
+      background: #388e3c;
+    }
+    .floating-icons {
+      margin-top: 30px;
+      font-size: 2rem;
+    }
+    .emoji {
+      display: inline-block;
+      margin: 0 10px;
+      animation: float 3s infinite ease-in-out;
+    }
+
+    /* About Section */
+    .about-section {
+      padding: 60px 20px;
+      background: linear-gradient(120deg, #fffde7, #fff9c4); /* sunlight yellow */
+      animation: fadeInUp 2s ease;
+    }
+    .about-section h1 { color: #f9a825; } /* golden yellow */
+    ul li { margin: 10px 0; }
+
+    /* Mini-Games Section */
+    #mini-games {
+      padding: 60px 20px;
+      background: linear-gradient(120deg, #fbe9e7, #4dc020); /* soil/clay tones */
+      animation: fadeInLeft 2s ease;
+    }
+    #mini-games h2 { color: #23d513; } /* earthy red-brown */
+    .game-card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      transition: transform 0.4s, box-shadow 0.4s;
+      animation: zoomIn 1.5s ease;
+    }
+    .game-card:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    .game-card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+    .game-card a {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 20px;
+      background: #8d6e63; /* soil brown */
+      color: #fff;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+    .game-card a:hover { background: #6d4c41; }
+
+    /* Contact Section */
+    .contact-section {
+      padding: 60px 20px;
+      text-align: center;
+      background: linear-gradient(120deg, #e3f2fd, #89e173); /* water/sky blue */
+      animation: fadeInRight 2s ease;
+    }
+    .contact-section input, .contact-section textarea {
+      width: 80%;
+      max-width: 500px;
+      margin: 10px auto;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .contact-section button {
+      padding: 12px 25px;
+      background: #1565c0; /* water blue */
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: transform 0.3s, background 0.3s;
+    }
+    .contact-section button:hover {
+      transform: scale(1.1);
+      background: #0d47a1;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #1b5e20; /* dark green */
+      color: #fff;
+      animation: slideUp 1.5s ease;
+    }
+
+    /* Animations */
+    @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+    @keyframes fadeInUp { from {transform: translateY(30px); opacity: 0;} to {transform: translateY(0); opacity: 1;} }
+    @keyframes fadeInLeft { from {transform: translateX(-50px); opacity: 0;} to {transform: translateX(0); opacity: 1;} }
+    @keyframes fadeInRight { from {transform: translateX(50px); opacity: 0;} to {transform: translateX(0); opacity: 1;} }
+    @keyframes bounceIn { 0% {transform: scale(0.5); opacity: 0;} 60% {transform: scale(1.2); opacity: 1;} 100% {transform: scale(1);} }
+    @keyframes zoomIn { from {transform: scale(0.8); opacity: 0;} to {transform: scale(1); opacity: 1;} }
+    @keyframes slideDown { from {transform: translateY(-100%);} to {transform: translateY(0);} }
+    @keyframes slideUp { from {transform: translateY(100%);} to {transform: translateY(0);} }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <h2>AgriPlay 🌱</h2>
+    <ul>
+       <li><a href="#hero">Home</a></li>
+       <li><a href="#about">About</a></li>
+        <li><a href="#video-section">Video</a></li>
+       <li><a href="#mini-games">Games</a></li>
+       <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero">
+    <h1>Welcome to AgriPlay 🌱</h1>
+    <p>Learn sustainable farming practices in a fun and interactive way through gamified mini-games. Save water, fight pests, and grow your farm smarter!</p>
+    <button onclick="document.getElementById('mini-games').scrollIntoView({behavior:'smooth'})">Start Playing 🎮</button>
+    <button onclick="window.location.href='download.html'">Download App ⬇️</button>
+    <div class="floating-icons">
+      <span class="emoji">💧</span>
+      <span class="emoji">🐛</span>
+      <span class="emoji">🌿</span>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about-section">
+    <h1>🌱 About AgriPlay</h1>
+    <p>AgriPlay is an interactive, gamified platform designed to educate farmers and learners about sustainable farming practices in a fun and engaging way.</p>
+    <h3>Key Features:</h3>
+    <ul>
+      <li>🎮 Mini-Games: Water conservation, pest control, crop planning, soil management.</li>
+      <li>💧 Water Awareness: Learn rainwater harvesting & efficient irrigation.</li>
+      <li>🌿 Tips: Organic fertilizers, crop rotation, eco-friendly pest control.</li>
+      <li>🏆 Rewards: Earn badges & compete on leaderboards.</li>
+    </ul>
+  </section>
+
+
+ <!-- Video Section -->
+<div id="video-section" style="position: relative; width: 100%; height: 0; padding-top: 56.2500%;
+ padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); margin-top: 1.6em; margin-bottom: 0.9em; overflow: hidden;
+ border-radius: 8px; will-change: transform;">
+  <iframe id="video-iframe" loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0;margin: 0;"
+    src="https://www.canva.com/design/DAGyORn5paA/MBNCEl84PpaD5QeCh5C4hQ/view?embed" allowfullscreen="allowfullscreen" allow="fullscreen">
+  </iframe>
+</div>
+
+<!-- Direct sound button -->
+<div id="sound-button-section" style="text-align: center; margin-top: 10px;">
+  <a id="sound-button" href="https://www.canva.com/design/DAGyORn5paA/MBNCEl84PpaD5QeCh5C4hQ/view?utm_content=DAGyORn5paA&utm_campaign=designshare&utm_medium=embeds&utm_source=link" 
+     target="_blank" rel="noopener" 
+     style="display: inline-block; padding: 10px 20px; background-color: #4CAF50; color: white; font-weight: bold; border-radius: 6px; text-decoration: none;">
+    🔊 Play with Sound
+  </a>
+  <p id="video-credit" style="margin-top: 8px;">Explanation video by Harini</p>
+</div>
+
+
+
+
+  <!-- Mini-Games Section -->
+  <section id="mini-games">
+    <div style="text-align:center; margin-bottom:30px;">
+      <h2>Play & Learn with Mini-Games</h2>
+      <p>AgriPlay brings fun, engaging, and educational mini-games that teach sustainable farming practices while you enjoy playing.</p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:20px;">
+      <!-- Game Card 1 -->
+      <div class="game-card">
+        <img src="images/water-game.png" alt="Water Saver Challenge">
+        <h3>💧 Water Saver Challenge</h3>
+        <p>Learn smart irrigation and conserve water by making the right choices in this fun puzzle game.</p>
+        <p><strong>Level:</strong> Beginner</p>
+        <a href="downloads/water-saver.apk" download>Download & Play</a>
+      </div>
+
+      <!-- Game Card 2 -->
+      <div class="game-card">
+        <img src="images/farming-game.png" alt="Sustainable Farming Practices">
+        <h3>🌱 Sustainable Farming Practices</h3>
+        <p>Discover crop rotation, fertilizer management, and eco-friendly farming in this interactive game.</p>
+        <p><strong>Level:</strong> Intermediate</p>
+        <a href="downloads/farming-practices.apk" download>Download & Play</a>
+      </div>
+
+      <!-- Game Card 3 -->
+      <div class="game-card">
+        <img src="images/soil-game.png" alt="Soil & Climate Awareness">
+        <h3>🌍 Soil & Climate Awareness</h3>
+        <p>Understand soil health, climate-smart decisions, and sustainable farming through challenges.</p>
+        <p><strong>Level:</strong> Advanced</p>
+        <a href="downloads/soil-climate.apk" download>Download & Play</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form -->
+  <section id="contact" class="contact-section">
+    <h2>Contact Us / Join Us</h2>
+    <p>Want to be part of AgriPlay or have questions? Fill out the form below!</p>
+    <form id="contactForm">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+    <p id="formMsg"></p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 AgriPlay | Contact: info@agriplay.com
+  </footer>
+
+</body>
+</html>
